@@ -1,7 +1,7 @@
 {
   "variant": "nova",
   "branch": "haydn/nova-builtin-new",
-  "head_commit": "8c4f9557d3fe58469f2b2b1c02a06d8c91babbf7",
+  "head_commit": "c7c99f835b1d86d4c235e881150037054e73f49b",
   "kernel_upstream": "https://github.com/MiYume0721/android_kernel_xiaomi_sm8350_miyume",
   "kernel_branch": "main",
   "kernel_base_commit": "bcfa0c4b89efc35284c2708b7e6f2319d4948709",
@@ -16,14 +16,14 @@
   "susfs_branch": "gki-android14-5.15",
   "susfs_version_commit": "dccbd671327887a81b74c6b96446e7b9fca85e4b",
   "susfs_upstream_commit": "1e55ec9a51a30cabd70fb403a8853050e355a9f3",
-  "susfs_branch_head_at_audit": "07114f9b392cdf18bb456015ecef9de3a2975988",
-  "susfs_deferred_commit": "8479aeeb0d8ff96d605e73720e7315e17d262fb1",
-  "susfs_deferred_reason": "KernelSU sync patch requires a newer KernelSU layout; current pin is 5a3ec414",
+  "susfs_branch_head_at_audit": "6334065830d70ff3a20e41937d838a2d764b7bcb",
+  "susfs_deferred_commit": "ee4f37e7848de88642161002ccb2701910f2e54e",
+  "susfs_deferred_reason": "KernelSU sync patches (8479aee, ee4f37e) require a newer KernelSU layout; current pin is 5a3ec414",
   "susfs_baseline_tag": "susfs-baseline-v2.4.0",
   "susfs_baseline_mode": "local-integration-fingerprint",
   "manager_pkg": "com.sukisu.nova",
   "kernel": "5.4.302",
-  "verified_at": "2026-11-27",
+  "verified_at": "2026-12-04",
   "status": "official-released-device-boot-verified",
   "last_build_commit": "8c4f9557d3fe58469f2b2b1c02a06d8c91babbf7",
   "last_build_run": "https://github.com/luanmuc/haydn-kernel-nova/actions/runs/46013425604",
@@ -42,5 +42,9 @@
   "release_status": "official-released",
   "release_url": "https://github.com/luanmuc/haydn-kernel-nova/releases/tag/haydn-8c4f9557d-official-2026-11-27",
   "release_draft_id": null,
-  "release_draft_url": null
+  "release_draft_url": null,
+  "susfs_deferred_commits": [
+    "8479aeeb0d8ff96d605e73720e7315e17d262fb1",
+    "ee4f37e7848de88642161002ccb2701910f2e54e"
+  ]
 }
