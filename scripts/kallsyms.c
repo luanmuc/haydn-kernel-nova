@@ -24,6 +24,8 @@
 #include <ctype.h>
 #include <limits.h>
 
+#include "ksu_susfs_symbols.h"
+
 #ifndef ARRAY_SIZE
 #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof(arr[0]))
 #endif
@@ -61,6 +63,7 @@ static unsigned int table_size, table_cnt;
 static int all_symbols = 0;
 static int absolute_percpu = 0;
 static int base_relative = 0;
+static int ksu_susfs_symbol_hide = 0;
 
 static int token_profit[0x10000];
 
@@ -72,7 +75,7 @@ static unsigned char best_table_len[256];
 static void usage(void)
 {
 	fprintf(stderr, "Usage: kallsyms [--all-symbols] "
-			"[--base-relative] < in.map > out.S\n");
+			"[--base-relative] [--ksu-susfs-symbol-hide] < in.map > out.S\n");
 	exit(1);
 }
 
@@ -225,6 +228,16 @@ static int symbol_valid(struct sym_entry *s)
 
 	int i;
 	char *sym_name = (char *)s->sym + 1;
+
+	if (ksu_susfs_symbol_hide) {
+		for (i = 0; ksu_susfs_prefixes[i]; i++) {
+			size_t l = strlen(ksu_susfs_prefixes[i]);
+
+			if (l <= strlen(sym_name) &&
+			    strncmp(sym_name, ksu_susfs_prefixes[i], l) == 0)
+				return 0;
+		}
+	}
 
 	/* if --all-symbols is not specified, then symbols outside the text
 	 * and inittext sections are discarded */
@@ -747,6 +760,8 @@ int main(int argc, char **argv)
 		for (i = 1; i < argc; i++) {
 			if(strcmp(argv[i], "--all-symbols") == 0)
 				all_symbols = 1;
+			else if (strcmp(argv[i], "--ksu-susfs-symbol-hide") == 0)
+				ksu_susfs_symbol_hide = 1;
 			else if (strcmp(argv[i], "--absolute-percpu") == 0)
 				absolute_percpu = 1;
 			else if (strcmp(argv[i], "--base-relative") == 0)
