@@ -231,10 +231,7 @@ static int symbol_valid(struct sym_entry *s)
 
 	if (ksu_susfs_symbol_hide) {
 		for (i = 0; ksu_susfs_prefixes[i]; i++) {
-			size_t l = strlen(ksu_susfs_prefixes[i]);
-
-			if (l <= strlen(sym_name) &&
-			    strncmp(sym_name, ksu_susfs_prefixes[i], l) == 0)
+			if (strcmp(sym_name, ksu_susfs_prefixes[i]) == 0)
 				return 0;
 		}
 	}

@@ -4,7 +4,7 @@
 # 如果追上游更新后没有更新本字段，apply-nova-patches.sh 会直接失败，
 # 强制先审计，而不是静默带着过期补丁继续构建。
 audited_submodule_commit: 5a3ec4145059ed2c4f22c70a16a28a616e104c33
-audited_at: "2026-11-27"
+audited_at: "2026-12-10"
 upstream:
   repo: SukiSU-Nova/SukiSU-Nova
   branch: builtin-new
@@ -27,3 +27,18 @@ patches:
       上游 builtin-new 在 ksu_handle_input_handle_event() 内增加
       ksu_input_hook_active() 保护，或等价地让停止 hook 后不再采样；
       该修复进入本仓库固定的 KernelSU commit 后，标记 retired 并从 series 移除。
+  0002-ksu-sucompat-current-cred:
+    status: active
+    upstream_status: fixed-in-susfs-upstream
+    checked_against: 5a3ec4145059ed2c4f22c70a16a28a616e104c33
+    upstream_fix: bb8ec39b1eb4c9b49061f96fb25abdb090accdb8
+    reason: >-
+      本地 sucompat 的 ksu_handle_execveat_init() 仍使用
+      is_init(get_current_cred())；get_current_cred() 会递增 cred 引用计数，
+      is_init() 只读 SID，不 put_cred()，每次 exec 会泄漏一个 cred 引用。
+    watch_paths:
+      - kernel/feature/sucompat.c
+    removal_condition: >-
+      SukiSU-Nova builtin-new 的 ksu_handle_execveat_init() 改为
+      is_init(current_cred()) 或等价的非持引用写法，并进入本仓库固定的
+      KernelSU commit 后，标记 retired 并从 series 移除。
