@@ -23,7 +23,8 @@
 - 5.4 `filename_lookup` 声明：`c1a9d1548`
 - devpts guard 调整：`ee076cc81`
 - UID filter 接线：`4e8e4cb2e`（旧线）及 `builtin-new` 分支内置
-- 当前 HEAD：`aa4e8e2e2d517cbacf44cb41143a0205a5475b53`
+- 符号卫生：`b5166a8a0`（对应上游 `682545d7`，`fs/susfs.c` 的 `g` / `g_watch` 改为唯一名）
+- 当前 HEAD：`b5166a8a0659c6a70eef8547996c357d3d9c2436`
 - 当前 KSU 子模块：`5a3ec4145059ed2c4f22c70a16a28a616e104c33`（`builtin-new`）
 
 ## 基线文件（10 个）
