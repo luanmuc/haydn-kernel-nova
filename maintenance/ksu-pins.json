@@ -4,7 +4,7 @@
   "head_commit": "b5166a8a0659c6a70eef8547996c357d3d9c2436",
   "kernel_upstream": "https://github.com/MiYume0721/android_kernel_xiaomi_sm8350_miyume",
   "kernel_branch": "main",
-  "kernel_base_commit": "0acc10045af66014c74b0f5d7a4f3e8c4740ae22",
+  "kernel_base_commit": "10f9b6c833a1a3da4902b6872b0549767acd9368",
   "ksu_repo": "SukiSU-Nova/SukiSU-Nova",
   "ksu_ref": "builtin-new",
   "ksu_commit": "5a3ec4145059ed2c4f22c70a16a28a616e104c33",
