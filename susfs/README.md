@@ -24,7 +24,8 @@
 - devpts guard 调整：`ee076cc81`
 - UID filter 接线：`4e8e4cb2e`（旧线）及 `builtin-new` 分支内置
 - 符号卫生：`b5166a8a0`（对应上游 `682545d7`，`fs/susfs.c` 的 `g` / `g_watch` 改为唯一名）
-- 当前 HEAD：`b5166a8a0659c6a70eef8547996c357d3d9c2436`
+- 上游修复：`2bb0a251e`（合入 MiYume `10f9b6c8`，含 `9b45a229` 的 `fs/proc/task_mmu.c` SUS_MAP `m_cache_vma()` 修复）
+- 当前 HEAD：`2bb0a251e96c95de529990835941d979b615430d`
 - 当前 KSU 子模块：`5a3ec4145059ed2c4f22c70a16a28a616e104c33`（`builtin-new`）
 
 ## 基线文件（10 个）
