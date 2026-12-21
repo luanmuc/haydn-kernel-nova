@@ -42,7 +42,7 @@
   "cloud_validation_artifact_sha256": "b4d2c8c05040cb9346412d448834891104b36b25b9c61cc53d163add911e47fc",
   "cloud_validation_anykernel": "HoshinoNeko_haydn_05372c320_Any3Kernel.zip",
   "cloud_validation_anykernel_devicecheck": true,
-  "runtime_verified": false,
+  "runtime_verified": true,
   "release_status": "official-released",
   "release_url": "https://github.com/luanmuc/haydn-kernel-nova/releases/tag/haydn-05372c320-official-2026-12-21",
   "release_draft_id": null,
