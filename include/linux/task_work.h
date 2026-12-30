@@ -7,6 +7,11 @@
 
 typedef void (*task_work_func_t)(struct callback_head *);
 
+/* 5.4 compat for SukiSU-Nova main (UAPI 7): newer kernels use TWA_RESUME. */
+#ifndef TWA_RESUME
+#define TWA_RESUME true
+#endif
+
 static inline void
 init_task_work(struct callback_head *twork, task_work_func_t func)
 {

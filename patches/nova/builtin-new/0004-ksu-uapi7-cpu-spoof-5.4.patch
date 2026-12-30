@@ -1,0 +1,20 @@
+diff --git a/kernel/extension/cpu_spoof.c b/kernel/extension/cpu_spoof.c
+index 9dcc1b37..7e76efb7 100644
+--- a/kernel/extension/cpu_spoof.c
++++ b/kernel/extension/cpu_spoof.c
+@@ -168,6 +168,7 @@ static int set_spoof_cpu(const struct ksu_set_spoof_cpu_cmd *cmd)
+                 }
+ #endif
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 5, 0)
+                 {
+                     struct clocksource **curr_cs_ptr =
+                         (struct clocksource **)find_kernel_symbol_exact(
+@@ -180,6 +181,7 @@ static int set_spoof_cpu(const struct ksu_set_spoof_cpu_cmd *cmd)
+                         ++missing;
+                     }
+                 }
++#endif
+ 
+                 {
+                     enum vdso_clock_mode *vd_default =

@@ -1,0 +1,31 @@
+diff --git a/kernel/infra/seccomp_cache.c b/kernel/infra/seccomp_cache.c
+index a9d2b634..986c7b43 100644
+--- a/kernel/infra/seccomp_cache.c
++++ b/kernel/infra/seccomp_cache.c
+@@ -8,6 +8,9 @@
+ #include "klog.h" // IWYU pragma: keep
+ #include "infra/seccomp_cache.h"
+ 
++/* 5.4 has no seccomp action cache; allow/clear cache are no-ops there. */
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
++
+ struct action_cache {
+     DECLARE_BITMAP(allow_native, SECCOMP_ARCH_NATIVE_NR);
+ #ifdef SECCOMP_ARCH_COMPAT
+@@ -63,3 +66,16 @@ void ksu_seccomp_allow_cache(struct seccomp_filter *filter, int nr)
+     }
+ #endif
+ }
++#else
++void ksu_seccomp_clear_cache(struct seccomp_filter *filter, int nr)
++{
++	(void)filter;
++	(void)nr;
++}
++
++void ksu_seccomp_allow_cache(struct seccomp_filter *filter, int nr)
++{
++	(void)filter;
++	(void)nr;
++}
++#endif

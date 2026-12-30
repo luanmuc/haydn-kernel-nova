@@ -409,6 +409,7 @@ static inline pmd_t pmd_mkdevmap(pmd_t pmd)
 
 #define pud_mkhuge(pud)		(__pud(pud_val(pud) & ~PUD_TABLE_BIT))
 
+#define __p4d_to_phys(p4d)	__pte_to_phys(__pte(p4d_val(p4d)))
 #define __pud_to_phys(pud)	__pte_to_phys(pud_pte(pud))
 #define __phys_to_pud_val(phys)	__phys_to_pte_val(phys)
 #define pud_pfn(pud)		((__pud_to_phys(pud) & PUD_MASK) >> PAGE_SHIFT)

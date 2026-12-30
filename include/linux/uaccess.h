@@ -360,6 +360,32 @@ extern long strncpy_from_unsafe_user(char *dst, const void __user *unsafe_addr,
 				     long count);
 extern long strnlen_unsafe_user(const void __user *unsafe_addr, long count);
 
+/* 5.4 compat for SukiSU-Nova main (UAPI 7); newer kernels name these nofault. */
+static inline long strncpy_from_user_nofault(void *dst,
+					     const void __user *unsafe_addr,
+					     long count)
+{
+	return strncpy_from_unsafe_user(dst, unsafe_addr, count);
+}
+
+static inline long copy_from_user_nofault(void *dst, const void __user *src,
+					  unsigned long size)
+{
+	return probe_user_read(dst, src, size);
+}
+
+static inline long copy_to_user_nofault(void __user *dst, const void *src,
+					unsigned long size)
+{
+	return probe_user_write(dst, src, size);
+}
+
+static inline long copy_to_kernel_nofault(void *dst, const void *src,
+					  size_t size)
+{
+	return probe_kernel_write(dst, src, size);
+}
+
 /**
  * probe_kernel_address(): safely attempt to read from a location
  * @addr: address to read from

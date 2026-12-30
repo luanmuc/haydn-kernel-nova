@@ -115,4 +115,8 @@ extern unsigned int sysctl_mount_max;
 
 extern bool path_is_mountpoint(const struct path *path);
 
+int path_mount(const char *dev_name, struct path *path,
+	       const char *type_page, unsigned long flags, void *data_page);
+int path_umount(struct path *path, int flags);
+
 #endif /* _LINUX_MOUNT_H */

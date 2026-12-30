@@ -1,5 +1,6 @@
 # haydn/nova-builtin-new 下游补丁顺序表
-# 每行一个 .patch 文件名；空行和 # 注释会被忽略。
-# 新增补丁时同时补 cases/<同名>.md；退役补丁时从本文件移除，但保留案卷。
-0001-ksu-inline-safe-mode.patch
-0002-ksu-sucompat-current-cred.patch
+# test/ksu-main-uapi7: main (UAPI 7) 在 5.4 上的编译兼容补丁
+0001-ksu-uapi7-5.4-compat.patch
+0002-ksu-uapi7-pkg-observer-5.4.patch
+0003-ksu-uapi7-seccomp-filter-5.4.patch
+0004-ksu-uapi7-cpu-spoof-5.4.patch

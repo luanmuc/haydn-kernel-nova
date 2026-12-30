@@ -1950,6 +1950,39 @@ SYSCALL_DEFINE2(umount, char __user *, name, int, flags)
 	return ksys_umount(name, flags);
 }
 
+int path_umount(struct path *path, int flags)
+{
+	struct mount *mnt;
+	int retval;
+
+	if (!path || !path->mnt || !path->dentry)
+		return -EINVAL;
+
+	if (flags & ~(MNT_FORCE | MNT_DETACH | MNT_EXPIRE | UMOUNT_NOFOLLOW))
+		return -EINVAL;
+
+	if (!may_mount())
+		return -EPERM;
+
+	mnt = real_mount(path->mnt);
+	if (path->dentry != path->mnt->mnt_root)
+		return -EINVAL;
+	if (!check_mnt(mnt))
+		return -EINVAL;
+	if (mnt->mnt.mnt_flags & MNT_LOCKED)
+		return -EINVAL;
+	if (flags & MNT_FORCE && !capable(CAP_SYS_ADMIN))
+		return -EPERM;
+
+	retval = do_umount(mnt, flags);
+	if (!retval) {
+		/* we mustn't call path_put() as that would clear mnt_expiry_mark */
+		dput(path->dentry);
+		mntput_no_expire(mnt);
+	}
+	return retval;
+}
+
 #ifdef __ARCH_WANT_SYS_OLDUMOUNT
 
 /*
@@ -2514,6 +2547,15 @@ static int do_change_type(struct path *path, int ms_flags)
  out_unlock:
 	namespace_unlock();
 	return err;
+}
+
+int path_mount(const char *dev_name, struct path *path,
+	       const char *type_page, unsigned long flags, void *data_page)
+{
+	if (flags & (MS_SHARED | MS_PRIVATE | MS_SLAVE | MS_UNBINDABLE))
+		return do_change_type(path, flags);
+
+	return -EOPNOTSUPP;
 }
 
 static struct mount *__do_loopback(struct path *old_path, int recurse)
