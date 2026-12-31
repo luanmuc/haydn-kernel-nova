@@ -19,11 +19,6 @@
 #include <linux/compat.h>
 #ifdef CONFIG_KSU_SUSFS
 #include <linux/susfs_def.h>
-extern bool ksu_su_compat_enabled;
-extern bool __ksu_is_allow_uid_for_current(uid_t uid);
-extern int filename_lookup(int dfd, struct filename *name, unsigned flags,
-			   struct path *path, struct path *root);
-extern int ksu_handle_stat(int *dfd, struct filename **filename, int *flags);
 #endif
 
 #include <linux/uaccess.h>
@@ -231,9 +226,6 @@ int vfs_statx(int dfd, const char __user *filename, int flags,
 	struct path path;
 	int error = -EINVAL;
 	unsigned int lookup_flags = LOOKUP_FOLLOW | LOOKUP_AUTOMOUNT;
-#ifdef CONFIG_KSU_SUSFS
-	struct filename *fname = NULL;
-#endif
 
 	if ((flags & ~(AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT |
 		       AT_EMPTY_PATH | KSTAT_QUERY_FLAGS)) != 0)
@@ -247,25 +239,7 @@ int vfs_statx(int dfd, const char __user *filename, int flags,
 		lookup_flags |= LOOKUP_EMPTY;
 
 retry:
-#ifdef CONFIG_KSU_SUSFS
-	fname = getname_flags(filename, lookup_flags, NULL);
-	if (IS_ERR(fname)) {
-		error = PTR_ERR(fname);
-		fname = NULL;
-		goto out;
-	}
-
-	if (likely(susfs_is_current_proc_no_su()))
-		goto orig_flow;
-
-	if (ksu_su_compat_enabled && __ksu_is_allow_uid_for_current(current_uid().val))
-		ksu_handle_stat(&dfd, &fname, &flags);
-
-orig_flow:
-	error = filename_lookup(dfd, fname, lookup_flags, &path, NULL);
-#else
 	error = user_path_at(dfd, filename, lookup_flags, &path);
-#endif
 	if (error)
 		goto out;
 

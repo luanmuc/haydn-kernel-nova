@@ -4,3 +4,5 @@
 0002-ksu-uapi7-pkg-observer-5.4.patch
 0003-ksu-uapi7-seccomp-filter-5.4.patch
 0004-ksu-uapi7-cpu-spoof-5.4.patch
+0005-ksu-uapi7-selinux-5.4.patch
+0006-ksu-uapi7-susfs-full.patch

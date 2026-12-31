@@ -32,3 +32,22 @@ patches:
     reason: "5.4 struct clocksource 无 vdso_clock_mode 字段"
     watch_paths:
       - kernel/extension/cpu_spoof.c
+  0005-ksu-uapi7-selinux-5.4:
+    status: active
+    reason: "5.4 没有 selinux_state.policy/policy_mutex 和 struct selinux_policy；selinux_hide 依赖 5.10+ 内部接口"
+    watch_paths:
+      - kernel/selinux/rules.c
+      - kernel/selinux/sepolicy.c
+      - kernel/feature/selinux_hide.c
+  0006-ksu-uapi7-susfs-full:
+    status: active
+    reason: "main 已移除 SUSFS 后端；补回 Kconfig、SELinux SID 接口、reboot 命令派发、setresuid/sucompat/pkg_observer 挂点与 sepolicy 跟踪"
+    watch_paths:
+      - kernel/Kconfig
+      - kernel/supercall/supercall.c
+      - kernel/selinux/selinux.c
+      - kernel/selinux/sepolicy.c
+      - kernel/hook/setuid_hook.c
+      - kernel/hook/syscall_event_bridge.c
+      - kernel/manager/pkg_observer.c
+      - kernel/core/init.c
