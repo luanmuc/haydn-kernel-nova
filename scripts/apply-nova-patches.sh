@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apply the ordered downstream patch series for haydn/nova-builtin-new.
+# Apply the ordered downstream patch series for the haydn/nova-main line.
 #
 # This script is intentionally strict: a patch that fails `git apply --check`
 # is a build-stopping error, not something to silently skip.

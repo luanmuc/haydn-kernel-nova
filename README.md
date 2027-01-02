@@ -1,6 +1,6 @@
 # haydn-kernel-nova
 
-Redmi K40 Pro / K40 Pro+（haydn）的 **SukiSU-Nova builtin** 内核线。仓库只保留一条主线：`haydn/nova-builtin-new`。
+Redmi K40 Pro / K40 Pro+（haydn）的 **SukiSU-Nova main** 内核线（UAPI 7）。仓库只保留一条主线：`haydn/nova-main`。
 
 > BakaSU 稳定线在独立仓库：<https://github.com/luanmuc/haydn-kernel-bakasu>
 > 两条线不要混刷；Nova 线管理器包名是 `com.sukisu.nova`。
@@ -63,7 +63,7 @@ bash build_device.sh haydn
 
 ## 维护约定
 
-- 只保留 `haydn/nova-builtin-new` 一条主线；不再保留 stable/test/feature 长期分支。
+- 只保留 `haydn/nova-main` 一条主线（KernelSU 上游 `main` / UAPI 7，内建 SUSFS v2.4.0 后端）；不再保留 stable/test/feature 长期分支。
 - 正式 tag 从主线 commit 打；Release 资产按 [`docs/RELEASE-STANDARD.md`](docs/RELEASE-STANDARD.md) 执行。
 - 上游巡检：`scripts/ci/check-upstreams.sh`（实际逻辑在 `check-upstreams.py`），每天由 CI 检查 MiYume、SukiSU-Nova、SUSFS 是否有新提交；有更新或异常时通知，只报告，不自动合并。
 - 历史默认分支 `haydn/nova` 已并入主线并删除；历史 FCM6、CFI 试验分支已清理。

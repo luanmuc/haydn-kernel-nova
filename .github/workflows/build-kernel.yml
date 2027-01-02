@@ -6,7 +6,7 @@ name: Build Kernel · haydn (K40 Pro/Pro+)
   workflow_dispatch:
   push:
     branches:
-      - haydn/nova-builtin-new
+      - haydn/nova-main
 
 permissions:
   contents: read
